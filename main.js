@@ -37,6 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
           </div>
           <p class="project-desc">${p.description}</p>
           <a class="project-link" href="${p.url}" target="_blank" rel="noopener noreferrer">サイトを開く →</a>
+          <div class="sns-links">
+            ${p.instagram ? `<a href="${p.instagram}" target="_blank" rel="noopener noreferrer">Instagram</a>` : ""}
+            ${p.threads ? `<a href="${p.threads}" target="_blank" rel="noopener noreferrer">Threads</a>` : ""}
+          </div>
           ${metricsHtml}
         </div>`;
     }

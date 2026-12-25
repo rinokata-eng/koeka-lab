@@ -9,7 +9,9 @@ body{background:var(--bg);color:var(--text);
 
 /* ロゴ：文字だけ切り抜き済み画像を横いっぱいに */
 .header{margin-bottom:8px}
-.logo{width:100%;height:auto;display:block}
+.logo-row{display:flex;align-items:flex-end;gap:4px}
+.logo{width:76%;height:auto;display:block}
+.koekara{width:24%;height:auto;display:block;margin-bottom:-6px}
 .intro{margin-top:18px;text-align:center}
 .intro-lead{font-size:1.18rem;font-weight:700;letter-spacing:.03em;line-height:1.7}
 .intro-list{list-style:none;margin-top:14px;display:inline-block;text-align:left}
@@ -103,3 +105,6 @@ body{background:var(--bg);color:var(--text);
 .ig-icon{width:24px;height:24px;flex:none}
 .cta-handle{margin-top:10px;font-size:.88rem;color:var(--muted)}
 .footer{text-align:center;margin-top:36px;font-size:.8rem;color:var(--muted)}
+
+.sns-links{display:flex;gap:8px;margin-top:10px}
+.sns-links a{flex:1;text-align:center;padding:8px 0;border:1.5px solid var(--card-color,var(--border));border-radius:8px;color:var(--card-color,var(--blue));text-decoration:none;font-size:.88rem;font-weight:700;background:#fff}
