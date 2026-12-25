@@ -1,42 +1,105 @@
-:root{--bg:#f6f7f9;--surface:#fff;--text:#1e2235;--muted:#5a6075;--blue:#2a5c99;--purple:#5b438a;--border:#dde1e8}
+:root{
+  --bg:#faf8f3; --surface:#ffffff; --text:#23202b; --muted:#6b6577;
+  --blue:#2a5c99; --purple:#5b438a; --border:#e3ddd0;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
-.container{max-width:560px;margin:0 auto;padding:40px 20px 60px}
-.header{text-align:center;margin-bottom:44px}
-.logo{width:220px;max-width:80%;height:auto;display:block;margin:0 auto 20px}
-.mission{font-size:1.05rem;font-weight:600;letter-spacing:.04em;line-height:1.8}
-.section-title{font-size:.95rem;font-weight:700;letter-spacing:.08em;border-bottom:2px solid var(--text);padding-bottom:8px;margin-bottom:4px}
-.section-count{color:var(--muted);font-weight:400;font-size:.85rem}
-.project-list{list-style:none}
-.project-item{background:var(--surface);border-bottom:1px solid var(--border);border-left:3px solid var(--blue);padding:18px 16px}
-.project-item.is-empty{background:transparent;border-left:3px dashed var(--border);border-bottom:1px dashed var(--border);color:var(--muted)}
-.project-header{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.project-no{font-size:.8rem;font-weight:700;color:var(--blue);letter-spacing:.05em}
-.is-empty .project-no{color:var(--muted)}
-.project-name{font-size:1.15rem;font-weight:700}
-.project-desc{font-size:.92rem;color:var(--muted);margin-top:6px}
-.project-link{display:inline-block;margin-top:12px;padding:10px 18px;border:1px solid var(--blue);border-radius:3px;color:var(--blue);text-decoration:none;font-size:.9rem;font-weight:600}
-.empty-note{font-size:.88rem;margin-top:4px}
-.metrics{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:.82rem;color:var(--muted)}
-.badge-candidate{font-size:.72rem;font-weight:700;color:var(--purple);border:1px solid var(--purple);border-radius:2px;padding:2px 7px}
-.cta{margin-top:48px;padding:28px 20px;border:1px solid var(--border);border-top:3px solid var(--purple);background:var(--surface);text-align:center}
-.cta-label{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--purple);margin-bottom:10px}
-.cta-text{font-size:1rem;font-weight:600;line-height:1.8;margin-bottom:16px}
-.cta-link{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:2px}
-.footer{text-align:center;margin-top:40px;font-size:.8rem;color:var(--muted)}
+body{background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
+.container{max-width:600px;margin:0 auto;padding:28px 18px 56px}
 
-/* 研究員が動き回るアニメーション */
-.lab-floor{position:relative;height:54px;margin:6px 0 18px;overflow:hidden;border-bottom:1px solid var(--border)}
-.researcher{position:absolute;bottom:6px;width:18px;height:30px;animation:walk-across linear infinite}
-.researcher .head{width:10px;height:10px;border-radius:50%;background:#f2c9a4;margin:0 auto;border:1px solid var(--text)}
-.researcher .body{width:14px;height:16px;margin:1px auto 0;border:1px solid var(--text);border-radius:6px 6px 2px 2px;background:#fff}
-.researcher .body::after{content:"";display:block;width:4px;height:10px;margin:2px auto 0;background:var(--purple)}
-.researcher.r1{animation-duration:18s}
-.researcher.r2{animation-duration:24s;animation-delay:-8s;transform:scale(.85)}
-.researcher.r2 .body::after{background:var(--blue)}
-.researcher.r3{animation-duration:21s;animation-delay:-14s;transform:scale(.75)}
-.researcher.r3 .body::after{background:#c65d4e}
-@keyframes walk-across{0%{left:-30px}45%{left:calc(100% - 10px)}50%{left:calc(100% - 10px)}95%{left:-30px}100%{left:-30px}}
-.researcher .body{animation:bob .45s ease-in-out infinite alternate}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-2px)}}
-@media (prefers-reduced-motion:reduce){.researcher,.researcher .body{animation:none}.researcher.r1{left:18%}.researcher.r2{left:48%}.researcher.r3{left:76%}}
+/* ロゴ：文字だけ切り抜き済み画像を横いっぱいに */
+.header{margin-bottom:8px}
+.logo{width:100%;height:auto;display:block}
+.intro{margin-top:18px;text-align:center}
+.intro-lead{font-size:1.18rem;font-weight:700;letter-spacing:.03em;line-height:1.7}
+.intro-list{list-style:none;margin-top:14px;display:inline-block;text-align:left}
+.intro-list li{font-size:.94rem;color:var(--muted);padding-left:1.15em;position:relative;margin-top:5px}
+.intro-list li::before{content:"";position:absolute;left:0;top:.52em;width:8px;height:8px;border-radius:50%;background:var(--purple)}
+.intro-list li:nth-child(2)::before{background:var(--blue)}
+.intro-list li:nth-child(3)::before{background:#c75b12}
+
+/* 研究所シーン＋研究員アニメーション */
+.lab{position:relative;height:158px;margin:14px 0 6px;overflow:hidden}
+.lab-bg{position:absolute;left:0;bottom:0;width:100%;height:150px}
+.researcher{position:absolute;bottom:12px;width:36px;height:62px;will-change:left,transform}
+.researcher svg{width:100%;height:100%;overflow:visible}
+.researcher .leg{transform-origin:22px 54px}
+.researcher .arm{transform-origin:22px 28px}
+.researcher .leg-l{animation:swing .5s ease-in-out infinite alternate}
+.researcher .leg-r{animation:swing .5s ease-in-out infinite alternate-reverse}
+.researcher .arm-l{animation:swing .5s ease-in-out infinite alternate-reverse}
+.researcher .arm-r{animation:swing .5s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(16deg)}to{transform:rotate(-16deg)}}
+/* 棚から机へ行って戻る */
+.researcher.r1{animation:route1 16s ease-in-out infinite}
+@keyframes route1{
+  0%{left:22%;transform:scaleX(1)} 8%{left:22%;transform:scaleX(1)}
+  42%{left:66%;transform:scaleX(1)} 54%{left:66%;transform:scaleX(-1)}
+  88%{left:22%;transform:scaleX(-1)} 100%{left:22%;transform:scaleX(1)}
+}
+/* 机側から棚へ（逆向き・少し小さい＝奥） */
+.researcher.r2{width:30px;height:52px;bottom:30px;opacity:.92;animation:route2 21s ease-in-out infinite}
+@keyframes route2{
+  0%{left:74%;transform:scaleX(-1)} 10%{left:74%;transform:scaleX(-1)}
+  46%{left:30%;transform:scaleX(-1)} 58%{left:30%;transform:scaleX(1)}
+  92%{left:74%;transform:scaleX(1)} 100%{left:74%;transform:scaleX(-1)}
+}
+/* ボード前を行ったり来たり */
+.researcher.r3{width:33px;height:57px;animation:route3 12s ease-in-out infinite}
+@keyframes route3{
+  0%{left:40%;transform:scaleX(1)} 44%{left:56%;transform:scaleX(1)}
+  52%{left:56%;transform:scaleX(-1)} 94%{left:40%;transform:scaleX(-1)}
+  100%{left:40%;transform:scaleX(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .researcher,.researcher .leg,.researcher .arm{animation:none}
+  .researcher.r1{left:24%}.researcher.r2{left:68%}.researcher.r3{left:46%}
+}
+
+/* プロジェクトカード（ランキング） */
+.section-title{font-size:1.08rem;font-weight:800;letter-spacing:.04em;
+  border-bottom:3px solid var(--text);padding-bottom:8px;margin-top:18px}
+.section-count{color:var(--muted);font-weight:400;font-size:.88rem}
+.section-note{font-size:.86rem;color:var(--muted);margin:8px 2px 0}
+.project-list{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:18px}
+.project-card{position:relative;background:var(--surface);border:1.5px solid var(--border);
+  border-top:6px solid var(--card-color,var(--border));border-radius:10px;overflow:visible}
+.rank-badge{position:absolute;top:-14px;left:-10px;z-index:2;width:44px;height:44px;border-radius:50%;
+  background:var(--card-color,#b9b2a4);color:#fff;font-size:1.3rem;font-weight:800;
+  display:flex;align-items:center;justify-content:center;border:3px solid var(--bg)}
+.card-shot{display:block;border-radius:4px 4px 0 0;overflow:hidden;background:var(--card-soft,#f3efe6)}
+.card-shot img{display:block;width:100%;height:190px;object-fit:cover;object-position:top center}
+.card-body{padding:16px 18px 18px}
+.card-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.project-icon{width:52px;height:52px;border-radius:50%;object-fit:cover;
+  border:2.5px solid var(--card-color,var(--border));background:#fff}
+.project-name{font-size:1.35rem;font-weight:800;letter-spacing:.02em}
+.project-desc{font-size:.95rem;color:var(--muted);margin-top:8px}
+.project-link{display:inline-block;margin-top:14px;padding:10px 20px;border-radius:6px;
+  background:var(--card-color,var(--blue));color:#fff;text-decoration:none;font-size:.92rem;font-weight:700}
+.project-link:active{opacity:.85}
+.badge-candidate{font-size:.72rem;font-weight:700;color:var(--purple);
+  border:1.5px solid var(--purple);border-radius:3px;padding:2px 7px}
+.metrics{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;padding-top:12px;
+  border-top:1px solid var(--border);font-size:.84rem;color:var(--muted)}
+
+/* 空き枠カード */
+.project-card.is-empty{background:transparent;border:1.5px dashed #cfc8b8;border-top:1.5px dashed #cfc8b8;color:var(--muted)}
+.rank-badge.is-empty-badge{background:#cfc8b8}
+.is-empty .card-body{padding:18px}
+.empty-mark{display:inline-flex;width:52px;height:52px;border-radius:50%;border:2px dashed #cfc8b8;
+  align-items:center;justify-content:center;font-size:1.4rem;font-weight:800;color:#b9b2a4;background:#fff}
+.is-empty .project-name{font-size:1.12rem;color:var(--muted)}
+.empty-note{font-size:.9rem;margin-top:8px}
+
+/* Instagram CTA */
+.cta{margin-top:44px;padding:28px 20px;border:1.5px solid var(--border);border-top:6px solid var(--purple);
+  border-radius:10px;background:var(--surface);text-align:center}
+.cta-label{display:inline-block;font-size:.76rem;font-weight:800;letter-spacing:.14em;color:var(--purple);margin-bottom:10px}
+.cta-text{font-size:1.02rem;font-weight:700;line-height:1.8;margin-bottom:18px}
+.cta-link{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:8px;
+  background:var(--text);color:#fff;text-decoration:none;font-weight:700;font-size:.98rem}
+.cta-link:active{opacity:.85}
+.ig-icon{width:24px;height:24px;flex:none}
+.cta-handle{margin-top:10px;font-size:.88rem;color:var(--muted)}
+.footer{text-align:center;margin-top:36px;font-size:.8rem;color:var(--muted)}

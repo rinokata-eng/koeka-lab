@@ -3,25 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KOEKA-Lab | プロジェクト一覧</title>
-  <meta name="description" content="みんなの声から生まれる。『あったらいいのに』を形に。KOEKA-Labの研究プロジェクト一覧です。">
+  <title>KOEKA-Lab | 現在進行中のプロジェクト</title>
+  <meta name="description" content="みんなの声から『こんなサービスあったらいいのに』を形に。KOEKA-Labで現在進行中のプロジェクト一覧です。">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
     <header class="header">
       <img src="images/logo.webp" alt="KOEKA-Lab" class="logo">
-      <p class="mission">みんなの声から生まれる。<br>『あったらいいのに』を形に。</p>
+      <div class="intro">
+        <p class="intro-lead">みんなの声から<br>『こんなサービスあったらいいのに』を形に。</p>
+        <ul class="intro-list">
+          <li>最大7つのプロジェクトをサービス化</li>
+          <li>人気のないプロジェクトは新しい声と入れ替え</li>
+          <li>フォローして研究員に。コメントで声を、いいねで応援を。</li>
+        </ul>
+      </div>
     </header>
-    <div class="lab-floor" aria-hidden="true"><div class="researcher r1"><div class="head"></div><div class="body"></div></div><div class="researcher r2"><div class="head"></div><div class="body"></div></div><div class="researcher r3"><div class="head"></div><div class="body"></div></div></div>
+
+    <!-- 研究所の中で研究員が動き回るアニメーション -->
+    <div class="lab" aria-hidden="true">
+      <svg class="lab-bg" viewBox="0 0 560 150" preserveAspectRatio="xMidYMax meet">
+        <!-- 棚 -->
+        <g stroke="#8a7f6d" stroke-width="3" fill="none">
+          <line x1="18" y1="38" x2="150" y2="38"/>
+          <line x1="18" y1="78" x2="150" y2="78"/>
+          <line x1="24" y1="14" x2="24" y2="118"/>
+          <line x1="144" y1="14" x2="144" y2="118"/>
+        </g>
+        <!-- 棚の瓶・フラスコ -->
+        <g>
+          <rect x="36" y="16" width="12" height="22" fill="#b7d3e8"/>
+          <rect x="56" y="20" width="10" height="18" fill="#f2c9a4"/>
+          <path d="M82 38 L88 20 L94 20 L100 38 Z" fill="#cfe3c0"/>
+          <rect x="112" y="14" width="12" height="24" fill="#e8b7c8"/>
+          <rect x="38" y="56" width="14" height="22" fill="#f6e3a1"/>
+          <path d="M70 78 L76 58 L82 58 L88 78 Z" fill="#b7d3e8"/>
+          <rect x="104" y="54" width="12" height="24" fill="#cfe3c0"/>
+        </g>
+        <!-- 机 -->
+        <g>
+          <rect x="392" y="92" width="150" height="8" fill="#a98a64"/>
+          <rect x="402" y="100" width="8" height="34" fill="#8a6f4d"/>
+          <rect x="524" y="100" width="8" height="34" fill="#8a6f4d"/>
+          <path d="M420 92 L428 66 L436 66 L444 92 Z" fill="#b7d3e8"/>
+          <rect x="462" y="70" width="34" height="22" fill="#3c4257"/>
+          <rect x="466" y="74" width="26" height="14" fill="#dfe9f2"/>
+          <rect x="506" y="78" width="10" height="14" fill="#e8b7c8"/>
+        </g>
+        <!-- 壁のボード -->
+        <g>
+          <rect x="218" y="16" width="120" height="62" fill="#ffffff" stroke="#8a7f6d" stroke-width="3"/>
+          <line x1="232" y1="34" x2="300" y2="34" stroke="#5b438a" stroke-width="4"/>
+          <line x1="232" y1="50" x2="322" y2="50" stroke="#2a5c99" stroke-width="4"/>
+          <line x1="232" y1="66" x2="282" y2="66" stroke="#c75b12" stroke-width="4"/>
+        </g>
+        <!-- 床 -->
+        <line x1="0" y1="136" x2="560" y2="136" stroke="#8a7f6d" stroke-width="3"/>
+      </svg>
+
+      <!-- 研究員（白衣の人）×3 -->
+      <div class="researcher r1">
+        <svg viewBox="0 0 44 76">
+          <g class="leg leg-l"><rect x="18" y="52" width="6" height="20" rx="3" fill="#3c4257"/></g>
+          <g class="leg leg-r"><rect x="24" y="52" width="6" height="20" rx="3" fill="#565e78"/></g>
+          <path d="M12 24 L32 24 L36 56 L8 56 Z" fill="#ffffff" stroke="#c9c2b4" stroke-width="1.5"/>
+          <path d="M19 24 L25 24 L24 44 L20 44 Z" fill="#5b438a"/>
+          <g class="arm arm-l"><rect x="7" y="26" width="6" height="20" rx="3" fill="#ffffff" stroke="#c9c2b4"/></g>
+          <g class="arm arm-r"><rect x="31" y="26" width="6" height="20" rx="3" fill="#ffffff" stroke="#c9c2b4"/></g>
+          <circle cx="22" cy="14" r="9" fill="#f2c9a4"/>
+          <path d="M13 13 A9 9 0 0 1 31 13 L31 9 A9 7 0 0 0 13 9 Z" fill="#3a2e28"/>
+        </svg>
+      </div>
+      <div class="researcher r2">
+        <svg viewBox="0 0 44 76">
+          <g class="leg leg-l"><rect x="18" y="52" width="6" height="20" rx="3" fill="#3c4257"/></g>
+          <g class="leg leg-r"><rect x="24" y="52" width="6" height="20" rx="3" fill="#565e78"/></g>
+          <path d="M12 24 L32 24 L36 56 L8 56 Z" fill="#ffffff" stroke="#c9c2b4" stroke-width="1.5"/>
+          <path d="M19 24 L25 24 L24 44 L20 44 Z" fill="#2a5c99"/>
+          <g class="arm arm-l"><rect x="7" y="26" width="6" height="20" rx="3" fill="#ffffff" stroke="#c9c2b4"/></g>
+          <g class="arm arm-r"><rect x="31" y="26" width="6" height="20" rx="3" fill="#ffffff" stroke="#c9c2b4"/></g>
+          <circle cx="22" cy="14" r="9" fill="#e8b48c"/>
+          <path d="M12 22 A10 11 0 0 1 32 22 L32 10 A10 8 0 0 0 12 10 Z" fill="#6b4a2f"/>
+        </svg>
+      </div>
+      <div class="researcher r3">
+        <svg viewBox="0 0 44 76">
+          <g class="leg leg-l"><rect x="18" y="52" width="6" height="20" rx="3" fill="#3c4257"/></g>
+          <g class="leg leg-r"><rect x="24" y="52" width="6" height="20" rx="3" fill="#565e78"/></g>
+          <path d="M12 24 L32 24 L36 56 L8 56 Z" fill="#ffffff" stroke="#c9c2b4" stroke-width="1.5"/>
+          <path d="M19 24 L25 24 L24 44 L20 44 Z" fill="#c75b12"/>
+          <g class="arm arm-l"><rect x="7" y="26" width="6" height="20" rx="3" fill="#ffffff" stroke="#c9c2b4"/></g>
+          <g class="arm arm-r"><rect x="31" y="26" width="6" height="20" rx="3" fill="#ffffff" stroke="#c9c2b4"/></g>
+          <circle cx="22" cy="14" r="9" fill="#f7d7b8"/>
+          <path d="M13 13 A9 9 0 0 1 31 13 L31 8 A9 7 0 0 0 13 8 Z" fill="#222222"/>
+          <circle cx="22" cy="4" r="4" fill="#222222"/>
+        </svg>
+      </div>
+    </div>
+
     <main>
-      <h2 class="section-title">研究プロジェクト <span class="section-count">（全7枠）</span></h2>
+      <h2 class="section-title">現在進行中のプロジェクト <span class="section-count">（全7枠）</span></h2>
+      <p class="section-note">順位は、みんなの応援で入れ替わります。</p>
       <ol id="project-list" class="project-list"></ol>
     </main>
+
     <section class="cta">
       <p class="cta-label">研究員募集中</p>
       <p class="cta-text">フォローして研究員に。<br>コメントで声を、いいねで応援を。</p>
-      <a href="https://www.instagram.com/koeka.lab/" class="cta-link" target="_blank" rel="noopener noreferrer">Instagramでフォローする →</a>
+      <a href="https://www.instagram.com/koeka.lab/" class="cta-link" target="_blank" rel="noopener noreferrer">
+        <svg class="ig-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/>
+          <circle cx="12" cy="12" r="4.4"/>
+          <circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Instagramでフォローする</span>
+      </a>
+      <p class="cta-handle">@koeka.lab</p>
     </section>
     <footer class="footer"><p>© KOEKA-Lab</p></footer>
   </div>
